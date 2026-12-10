@@ -114,6 +114,26 @@ not part of the app build.
 had not included; the rule was removed and the release build now passes. Remaining
 lint findings are informational (unused parameters/imports) and do not fail.
 
+## Physical device verification
+
+The signed 1.0.0 release was installed over wireless adb on a Samsung Galaxy
+S23 Ultra (`SM_S918B`, Android 17 / API 37, 1080×2316 at 450 dpi) with the real
+companion apps installed: Form Fitness, Personal Expenses, Todo Planner,
+My Shopping List, Google Calendar, Samsung Calendar and Google Drive.
+
+| Check | Result |
+| --- | --- |
+| Install and launch | Release APK installs; onboarding and dashboard render correctly; no crashes in logcat |
+| Service discovery | 6 of 9 detected: all four companion apps, Google services and Drive; XTB/Revolut correctly report “Manual import · no trading access” |
+| Open a companion app | “Open app” on Form Fitness foregrounded `com.kieronpeters.form` and returned cleanly |
+| Reminder handoff | Approved “Team meeting” → Todo Planner opened; journal recorded “Copied to the clipboard — paste it into Todo Planner” (the planner declares no share receiver) |
+| Calendar handoff | Approved “Gym — Upper Body” → Samsung Calendar event composer opened prefilled (title, 16:30–17:30, account); cancelled without saving |
+| Sync against the real apps | `7 services synced · 2 changes applied`, “Last run succeeded”; per-service messages came from live local mirrors (`8 open reminders · 3 due today · 1 overdue · app detected`, `5 items · 4 to buy`, etc.) |
+
+Phone screenshots are intentionally not committed because they contain the
+device owner’s name/account; the emulator screenshots above are the public
+evidence set. The phone was left with LifeOS installed and the app open.
+
 ## Known limitations of the suite
 
 * UI tests run against the real app database and add one reminder titled
