@@ -1,0 +1,1 @@
+sha256  9722815bc828c40d81c4f1bf60b94cbad03018999ab4af7cd1d486ba52f1eb1f  LifeOS-1.0.0-release.apk
